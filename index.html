@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MomoTalk</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#e9ecef}
+.chat-box{width:100%;max-width:420px;margin:0 auto;background:#fff;height:90vh;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid #ddd}
+.header{background:#222;color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#888;display:flex;align-items:center;justify-content:center;color:white}
+.chat-area{flex:1;padding:12px;overflow-y:auto;background:#f8f9fa}
+.msg{margin:8px 0;max-width:75%;padding:9px 12px;border-radius:14px;line-height:1.4}
+.other{background:#e2e3e5;align-self:flex-start}
+.me{background:#3b82f6;color:white;margin-left:auto}
+.input-area{display:flex;gap:6px;padding:10px;border-top:1px solid #eee}
+#msgInput{flex:1;padding:10px;border:1px solid #ccc;border-radius:20px;font-size:15px}
+#sendBtn{padding:10px 16px;border:none;border-radius:20px;background:#3b82f6;color:white}
+</style>
+</head>
+<body>
+<div class="chat-box">
+  <div class="header">
+    <div class="avatar">白</div>
+    <div>砂狼白子</div>
+  </div>
+  <div class="chat-area" id="chat"></div>
+  <div class="input-area">
+    <input id="msgInput" placeholder="输入消息...">
+    <button id="sendBtn">发送</button>
+  </div>
+</div>
+<script>
+const chat = document.getElementById('chat');
+const input = document.getElementById('msgInput');
+const sendBtn = document.getElementById('sendBtn');
+function addMsg(text, isMe){
+  const div = document.createElement('div');
+  div.className = 'msg ' + (isMe?'me':'other');
+  div.innerText = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+sendBtn.onclick = ()=>{
+  const text = input.value.trim();
+  if(!text) return;
+  addMsg(text, true);
+  input.value = '';
+  setTimeout(()=>{
+    addMsg("嗯，我在。", false);
+  }, 700);
+}
+input.onkeydown = e=>{
+  if(e.key === 'Enter') sendBtn.click();
+}
+</script>
+</body>
+</html>
